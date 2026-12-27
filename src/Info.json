@@ -1,0 +1,14 @@
+{
+  "Id": "DCE",
+  "DisplayName": "Mechanical Augmentation Ascension",
+  "Author": "User",
+  "Version": "0.6.1",
+  "ManagerVersion": "0.27.0",
+  "Requirements": [],
+  "LoadAfter": [
+    "DarkCodex",
+    "TabletopTweaks-Core"
+  ],
+  "AssemblyName": "DCE.dll",
+  "EntryMethod": "DCE.Main.Load"
+}

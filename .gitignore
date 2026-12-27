@@ -1,0 +1,23 @@
+# Build outputs
+src/bin/
+src/obj/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.pdb
+
+# Release staging & archives (distributed via GitHub Releases)
+dist/
+
+# Icon generation raw intermediates & helper scratch
+assets/Icons/_raw/
+assets/Icons/_tools/
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
