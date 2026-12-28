@@ -3,7 +3,7 @@
     <TargetFramework>net481</TargetFramework>
     <AssemblyName>DCE</AssemblyName>
     <RootNamespace>DCE</RootNamespace>
-    <Version>0.6.1</Version>
+    <Version>0.6.2</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <Deterministic>true</Deterministic>

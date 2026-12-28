@@ -180,15 +180,19 @@ namespace DCE.Modules.MechAscension
         private TextMeshProUGUI _toolsResetUnitBtnLabel;
 
         public bool IsShowing { get; private set; }
+        private bool _hosted;
 
         // =====================================================================
         // 初始化与显隐生命周期
         // =====================================================================
-        public void Initialize(ServiceWindowsPCView owner)
+        public void Initialize(ServiceWindowsPCView owner) => Initialize(owner, false);
+
+        internal void Initialize(ServiceWindowsPCView owner, bool hosted)
         {
             if (_initialized)
                 return;
 
+            _hosted = hosted;
             EnsureSharedSprites();
             ResolveVanillaVisualAssets(owner);
             _font = ResolveGameFont(owner);
@@ -212,7 +216,7 @@ namespace DCE.Modules.MechAscension
             gameObject.SetActive(true);
             SetToolsOverlayVisible(false);
 
-            SubscribeSelection();
+            if (!_hosted) SubscribeSelection();
             ResolveCurrentUnitFromSelection();
             RefreshAll(resetListScroll: initialSubTab >= 0);
         }
@@ -255,6 +259,14 @@ namespace DCE.Modules.MechAscension
             _unitSub?.Dispose();
             _unitSub = null;
             IsShowing = false;
+        }
+
+        internal void RefreshHostedUnit()
+        {
+            if (!IsShowing || !_hosted) return;
+            ResolveCurrentUnitFromSelection();
+            _pendingChoiceKey = string.Empty;
+            RefreshAll(resetListScroll: false);
         }
 
         private void SubscribeSelection()
@@ -591,14 +603,15 @@ namespace DCE.Modules.MechAscension
         private void BuildHierarchy()
         {
             // 内容安全画布：完全透明以直接透出游戏原版做旧羊皮纸背景，
-            // 顶部留足空间避让第一排顶栏与第二排右上角 VisualAdjustments2 按钮，底部避让原版队伍头像栏。
+            // 独立页为顶部服务栏和底部队伍头像预留空间，托管页直接使用框架提供的可用区域。
             // 采用固定百分比锚点（彻底弃用 HorizontalLayoutGroup），使左/中/右三栏与竖分隔线在升级、切项或文本变化时像素级纹丝不动。
             var frameGo = CreateUIObject("ContentFrame", transform);
             var frameRt = frameGo.GetComponent<RectTransform>();
             frameRt.anchorMin = Vector2.zero;
             frameRt.anchorMax = Vector2.one;
-            frameRt.offsetMin = new Vector2(54f, 154f);
-            frameRt.offsetMax = new Vector2(-54f, -106f);
+            // Service Bar already reserves space for the menu and party portraits.
+            frameRt.offsetMin = _hosted ? Vector2.zero : new Vector2(54f, 154f);
+            frameRt.offsetMax = _hosted ? Vector2.zero : new Vector2(-54f, -106f);
 
             BuildLeftColumn(frameGo.transform);
             CreatePinnedVerticalDivider("DividerLM", frameGo.transform, 0.240f);

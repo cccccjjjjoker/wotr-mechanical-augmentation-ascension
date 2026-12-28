@@ -17,7 +17,7 @@ namespace DCE
         public bool EnableMechLootInjection = true;        // 在序章至第 5 章探索点投放固件与遗物道具
         public bool EnableMechRightAxisDisplay = true;     // 在神话道途页最右侧独立纵轴动态展示机飞节点
         public bool EnableMechSubAxisDisplay = true;       // 在神话道途页主纵轴紧邻左侧按需展开天陨铁与第 4 枚植入物副纵轴
-        public bool EnableMechServiceTab = true;           // 在顶部原生服务栏（神话道途与法术书之间）插入「义体改造」页签
+        public bool EnableMechServiceTab = true;           // 原生服务栏或可选的扩展菜单栏
         public bool EnableBuiltInWeaponGroups = true;      // 未检测到 WeaponFocusPlus 时，启用内置轻量武器分组匹配（装有 WFP 时自动让权）
         public bool AllowFreeSurgeryCheat = false;         // 测试/便利开关：允许跳过检定与耗材费用直接完成改造
 

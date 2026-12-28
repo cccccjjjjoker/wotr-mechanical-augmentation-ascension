@@ -50,7 +50,7 @@ namespace DCE.Modules.MechAscension
             bool prevServiceTab = Main.Settings.EnableMechServiceTab;
             Main.Settings.EnableMechServiceTab = GUILayout.Toggle(
                 prevServiceTab,
-                " 在游戏顶部原生服务栏（神话道途与法术书之间）显示「义体改造」页签");
+                " 显示「义体改造」页签（安装 Service Bar 0.2.0 后自动移到第二行，重新打开菜单生效）");
             if (prevServiceTab && !Main.Settings.EnableMechServiceTab && MechServiceWindowPatches.IsWindowOpen)
             {
                 CloseTerminal();

@@ -1,5 +1,11 @@
 # 更新日志
 
+## 0.6.2　菜单兼容性测试版
+
+- 义体改造独立运行时分配空闲编号，仅插入本页签，移除旧的 VA2 强制位移和按编号重复绑定。
+- 可选接入 WotR Service Bar 0.2.0。道具、UMM 和菜单共用页面，保留队友切换和子页定位。
+- 蓝图、职业规则、图标、存档字段及 MOD ID 保持不变。
+
 ## [0.6.1 启动闪退与战斗日志上下文修复](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.1)（2026-12-27）
 
 本版包含 `0.6.0` 的全部功能更新，从 `0.5.0` 或更早 `DCE` 版本可直接覆盖升级，保留原有存档与 `Settings.xml`。

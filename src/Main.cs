@@ -47,6 +47,7 @@ namespace DCE
             }
 
             PatchOptional(typeof(LocalizationManager_OnLocaleChanged_Patch));
+            MechServiceWindowPatches.EnsurePatched();
             PatchOptional(typeof(MechAscensionProgressionUIPatch));
             return true;
         }

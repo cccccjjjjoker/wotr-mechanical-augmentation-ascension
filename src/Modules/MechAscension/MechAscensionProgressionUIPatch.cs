@@ -18,7 +18,7 @@ namespace DCE.Modules.MechAscension
     /// <summary>
     /// 机械飞升神话道途页右侧纵轴动态展示补丁（零污染原版 BlueprintProgression）。
     ///
-    /// 1. 启动期通过 [HarmonyPrepare] 幂等初始化顶部服务栏「义体改造」原生 UGUI 页签补丁；
+    /// 1. 服务菜单由 Main.Load 单独初始化，与神话进度页解耦；
     /// 2. 构造器 Postfix 通过 ConditionalWeakTable 缓存 VM 绑定的单位反应式属性，零反射热开销；
     /// 3. 保留旧版 v0.2.0 Tier1..Tier10 节点抽离逻辑，防止老档残留污染原版列；
     /// 4. 主纵轴（最右侧，1–9 行）：
@@ -68,14 +68,6 @@ namespace DCE.Modules.MechAscension
             BlueprintGuid.Parse(ModGuids.Mech.Tier9_Feature),
             BlueprintGuid.Parse(ModGuids.Mech.Tier10_Feature)
         };
-
-        [HarmonyPrepare]
-        private static bool Prepare()
-        {
-            // 在 Main.Load 装载本补丁时同步幂等挂载顶部原生服务栏「义体改造」页签补丁。
-            MechServiceWindowPatches.EnsurePatched();
-            return true;
-        }
 
         [HarmonyPatch(MethodType.Constructor, new Type[] { typeof(UniRx.IReadOnlyReactiveProperty<UnitDescriptor>) })]
         [HarmonyPostfix]
