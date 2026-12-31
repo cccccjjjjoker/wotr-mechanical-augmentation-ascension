@@ -91,7 +91,7 @@ namespace DCE.Modules.MechAscension
                     openHosted = Connect(entry.Assembly?.GetType("WotRServiceBar.ServiceBar"));
             }
             catch (Exception ex) { Main.Warning("Service Bar unavailable: "+ex.GetBaseException().Message); }
-            Main.Log(openHosted == null ? "DCE 0.6.2: standalone menu" : "DCE 0.6.2: Service Bar hosted page dce.mech");
+            Main.Log($"DCE {Main.ModEntry.Info.Version}: " + (openHosted == null ? "standalone menu" : "Service Bar hosted page dce.mech"));
         }
 
         public static void OpenServiceWindow(UnitEntityData preferredUnit = null, int initialSubTab = -1)

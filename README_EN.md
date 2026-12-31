@@ -1,4 +1,4 @@
-# Mechanical Augmentation Ascension (v0.6.2)
+# Mechanical Augmentation Ascension (v0.6.3)
 
 [简体中文](README.md) | English
 
@@ -6,10 +6,10 @@
 [![Mod Loader](https://img.shields.io/badge/Loader-UMM%20%2B%20Harmony-orange.svg)](https://www.nexusmods.com/site/mods/21)
 [![Latest Release](https://img.shields.io/github/v/release/cccccjjjjoker/wotr-mechanical-augmentation-ascension?label=Release&color=brightgreen)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/cccccjjjjoker/wotr-mechanical-augmentation-ascension/total?label=Downloads&color=informational)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases)
-[![Download Zip](https://img.shields.io/badge/Download-v0.6.2%20zip-2ea44f.svg)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/download/v0.6.2/MechanicalAugmentationAscension-v0.6.2.zip)
+[![Download Zip](https://img.shields.io/badge/Download-ZIP-2ea44f.svg)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)
 [![Languages](https://img.shields.io/badge/Lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%2F%20EN-lightgrey.svg)](README.md)
 
-[Release notes](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.2) · [All Releases](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases) · [Changelog (ZH)](CHANGELOG.md)
+[Release notes](CHANGELOG.md) · [All Releases](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases)
 
 A standalone Unity Mod Manager (UMM) mod for *Pathfinder: Wrath of the Righteous* (`2.7.0x`) introducing the **Mechanical Ascension** secondary mythic path alongside **Numerian Tech Augments**. It ships with Simplified Chinese and English localization, 48 custom vanilla-styled icons, and a native parchment **Augmentation** tab integrated into the top service bar.
 
@@ -17,6 +17,10 @@ A standalone Unity Mod Manager (UMM) mod for *Pathfinder: Wrath of the Righteous
 > **Back up your saves and `Settings.xml` before installing or updating.** Once a game is saved with this mod enabled, keep it installed to load that save. The internal mod `Id` and assembly remain `DCE` / `DCE.dll` with stable blueprint GUIDs across releases.
 
 ---
+
+## Noqual Forging in 0.6.3
+
+Automatic dispels now skip allied control spells such as Overwhelming Presence, including effects cast by allied summons. Existing saves need no respec.
 
 ## Service menu in 0.6.2
 
@@ -71,17 +75,17 @@ Exact scaling, tier evolutions, synergies, and late-game revelations are intenti
 **Requirement**: [Unity Mod Manager (UMM)](https://www.nexusmods.com/site/mods/21).
 
 1. **Back up your saves**: `%UserProfile%\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The Righteous\Saved Games`
-2. Exit the game and download [MechanicalAugmentationAscension-v0.6.2.zip](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/download/v0.6.2/MechanicalAugmentationAscension-v0.6.2.zip).
+2. Exit the game and use the supplied package or download the [latest release](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest).
 3. Drop the zip into UMM’s Mods tab, or extract it into `<GameDirectory>/Mods/` so that `Mods/DCE/` contains `Info.json` and `DCE.dll`.
 4. Launch the game and press `Ctrl + F10` to confirm the mod is enabled.
 
 > [!WARNING]
-> The archived [v0.6.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.0) build has a known startup crash. Skip it and install or update directly to [v0.6.2](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.2).
+> The archived [v0.6.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.0) build has a known startup crash. Skip it and install or update directly to [v0.6.2 or later](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest).
 
 <details>
 <summary>Updating from older versions & rollback</summary>
 
-- **Updating**: Overwrite `Mods/DCE/` with `v0.6.2` while keeping your existing `Settings.xml` and saves. Legacy saves can also use the maintenance tools inside the Augmentation tab if needed.
+- **Updating**: Overwrite `Mods/DCE/` with `v0.6.3` while keeping your existing `Settings.xml` and saves. Legacy saves can also use the maintenance tools inside the Augmentation tab if needed.
 - **Rollback**: Exit the game, remove `Mods/DCE/`, and restore your previously backed-up mod folder (e.g. [v0.5.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.5.0)), `Settings.xml`, and saves.
 
 </details>
@@ -90,7 +94,7 @@ Exact scaling, tier evolutions, synergies, and late-game revelations are intenti
 
 ## 🔌 Compatibility
 
-- **Save Compatibility & Performance**: `v0.5.0`–`v0.6.2` keep mod ID `DCE` and all blueprint GUIDs stable, with a 100% event-driven architecture (zero per-frame polling).
+- **Save Compatibility & Performance**: `v0.5.0`–`v0.6.3` keep mod ID `DCE` and all blueprint GUIDs stable, with a 100% event-driven architecture (zero per-frame polling).
 - **WeaponFocusPlus**: Detected during `BlueprintsCache.Init`; reads `groups.json` read-only and yields full control. When absent, an optional built-in lightweight matcher is enabled by default.
 - **VisualAdjustments2** — DCE leaves its button alone. Service Bar 0.2.0 can group it with other mod tabs.
 - **TabletopTweaks-Core / Base**: Physical DR uses native stackable `AddDamageResistancePhysical`.

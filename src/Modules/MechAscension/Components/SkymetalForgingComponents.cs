@@ -545,6 +545,12 @@ namespace DCE.Modules.MechAscension.Components
             TryAutoDispel(evt.Target);
         }
 
+        private bool IsEnemyBuffSource(UnitEntityData source, UnitEntityData target)
+        {
+            // IsAlly also recognises the party's summoned creatures.
+            return source != null && !Owner.IsAlly(source) && (source == target || target.IsAlly(source));
+        }
+
         private void TryAutoDispel(UnitEntityData target)
         {
             if (target == null || !target.IsEnemy(Owner) || target.Descriptor?.State == null || target.Descriptor.State.IsDead)
@@ -563,7 +569,16 @@ namespace DCE.Modules.MechAscension.Components
             {
                 if (b == null || b.IsNotDispelable || !b.Blueprint.IsFromSpell || b.Blueprint.Harmful)
                     continue;
-                int buffCl = b.Context?.Params?.CasterLevel ?? 0;
+                // Some control spells (e.g. Overwhelming Presence) lack the Harmful flag.
+                // A child effect can name the victim as caster, so check the original cast too.
+                var context = b.Context;
+                var original = context?.SourceAbilityContext?.MaybeCaster;
+                var source = context?.MaybeCaster ?? original;
+                if (!IsEnemyBuffSource(source, target) ||
+                    (original != null && original != source && !IsEnemyBuffSource(original, target)))
+                    continue;
+
+                int buffCl = context?.Params?.CasterLevel ?? 0;
                 if (buffCl > bestCl)
                 {
                     bestCl = buffCl;

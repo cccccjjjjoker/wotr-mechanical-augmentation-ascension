@@ -1,4 +1,4 @@
-# Mechanical Augmentation Ascension（机械改造飞升 · v0.6.2）
+# Mechanical Augmentation Ascension（机械改造飞升 · v0.6.3）
 
 简体中文 | [English](README_EN.md)
 
@@ -6,10 +6,10 @@
 [![Mod Loader](https://img.shields.io/badge/Loader-UMM%20%2B%20Harmony-orange.svg)](https://www.nexusmods.com/site/mods/21)
 [![Latest Release](https://img.shields.io/github/v/release/cccccjjjjoker/wotr-mechanical-augmentation-ascension?label=Release&color=brightgreen)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/cccccjjjjoker/wotr-mechanical-augmentation-ascension/total?label=Downloads&color=informational)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases)
-[![Download Zip](https://img.shields.io/badge/Download-v0.6.2%20zip-2ea44f.svg)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/download/v0.6.2/MechanicalAugmentationAscension-v0.6.2.zip)
+[![Download Zip](https://img.shields.io/badge/Download-ZIP-2ea44f.svg)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)
 [![Languages](https://img.shields.io/badge/Lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%2F%20EN-lightgrey.svg)](README_EN.md)
 
-[本版更新说明](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.2) · [全部发布记录](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases) · [更新日志](CHANGELOG.md)
+[本版更新说明](CHANGELOG.md) · [全部发布记录](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases)
 
 > **血肉？多么脆弱，多么可笑的东西口牙！**
 >
@@ -37,6 +37,10 @@
 > **安装或升级前请先备份存档与 `Settings.xml`。** 启用本模组保存游戏后，读档需保持本模组开启；模组内部标识与程序集名保持为 `DCE` / `DCE.dll`，所有已发布蓝图 GUID 稳定不变，旧档可直接覆盖升级。
 
 ---
+
+## 0.6.3 无缺晶锻体修复
+
+无缺晶锻体的自动驱散会跳过己方角色与召唤物施加的效果，避免误解除「神威如岳」等控制。旧存档无需重选锻体。
 
 ## 0.6.2 菜单兼容更新
 
@@ -91,17 +95,17 @@
 **前置要求**：[Unity Mod Manager (UMM)](https://www.nexusmods.com/site/mods/21)。
 
 1. **备份存档**：`%UserProfile%\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The Righteous\Saved Games`
-2. 退出游戏，下载最新压缩包 [MechanicalAugmentationAscension-v0.6.2.zip](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/download/v0.6.2/MechanicalAugmentationAscension-v0.6.2.zip)。
+2. 退出游戏，使用随附的安装包或下载[最新发布版](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)。
 3. 将压缩包拖入 UMM 的 Mods 页签安装，或手动解压至 `<游戏目录>/Mods/`（确保目录结构为 `Mods/DCE/Info.json` 与 `Mods/DCE/DCE.dll`）。
 4. 启动游戏，按 `Ctrl + F10` 确认模组已启用，随后可通过顶部服务栏「义体改造」页签、行囊内的改造终端或 UMM 面板打开界面。
 
 > [!WARNING]
-> 历史归档的 [v0.6.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.0) 存在启动加载闪退问题，请跳过该版本，直接安装或升级至 [v0.6.2](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.2)。
+> 历史归档的 [v0.6.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.0) 存在启动加载闪退问题，请跳过该版本，直接安装或升级至 [v0.6.2 或更高版本](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)。
 
 <details>
 <summary>旧档覆盖升级与版本回退说明</summary>
 
-- **旧档覆盖升级**：从 `v0.5.0` 或更早 `DCE` 版本升级时，直接用 `v0.6.2` 覆盖 `Mods/DCE/` 并保留原 `Settings.xml`；老存档可在改造界面内置的「维护与老档工具」中按需补发缺失的流程道具。
+- **旧档覆盖升级**：从 `v0.5.0` 或更早 `DCE` 版本升级时，直接用 `v0.6.3` 覆盖 `Mods/DCE/` 并保留原 `Settings.xml`；老存档可在改造界面内置的「维护与老档工具」中按需补发缺失的流程道具。
 - **版本回退**：退出游戏，移走新版 `Mods/DCE/` 目录，恢复升级前备份的旧版模组（如 [v0.5.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.5.0)）、`Settings.xml` 与存档。
 
 </details>
@@ -110,7 +114,7 @@
 
 ## 🔌 兼容性
 
-- **存档兼容**：`v0.5.0`–`v0.6.2` 保持模组标识 `DCE` 与全部蓝图 GUID 不变，全事件驱动、零每帧轮询。
+- **存档兼容**：`v0.5.0`–`v0.6.3` 保持模组标识 `DCE` 与全部蓝图 GUID 不变，全事件驱动、零每帧轮询。
 - **WeaponFocusPlus**：在蓝图初始化阶段自动检测并只读复用 `groups.json` 且完全让权；未安装时默认启用内置轻量武器分组匹配（可在 UMM 面板关闭）。
 - **VisualAdjustments2**　机械飞升保留 VA2 自己的布局。可选的 Service Bar 0.2.0 负责收纳外观入口。
 - **TabletopTweaks-Core / Base**：物理伤害减免采用原版可叠加实现，兼容原版及本机叠加配置。
