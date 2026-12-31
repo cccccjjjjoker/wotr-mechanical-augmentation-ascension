@@ -1,4 +1,4 @@
-# Mechanical Augmentation Ascension（机械改造飞升 · v0.6.3）
+# Mechanical Augmentation Ascension（机械改造飞升 · v0.7.0）
 
 简体中文 | [English](README_EN.md)
 
@@ -6,7 +6,7 @@
 [![Mod Loader](https://img.shields.io/badge/Loader-UMM%20%2B%20Harmony-orange.svg)](https://www.nexusmods.com/site/mods/21)
 [![Latest Release](https://img.shields.io/github/v/release/cccccjjjjoker/wotr-mechanical-augmentation-ascension?label=Release&color=brightgreen)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/cccccjjjjoker/wotr-mechanical-augmentation-ascension/total?label=Downloads&color=informational)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases)
-[![Download Zip](https://img.shields.io/badge/Download-ZIP-2ea44f.svg)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)
+[![Download Zip](https://img.shields.io/badge/Download-ZIP-2ea44f.svg)](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/download/v0.7.0/MechanicalAugmentationAscension-v0.7.0.zip)
 [![Languages](https://img.shields.io/badge/Lang-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%2F%20EN-lightgrey.svg)](README_EN.md)
 
 [本版更新说明](CHANGELOG.md) · [全部发布记录](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases)
@@ -38,6 +38,17 @@
 
 ---
 
+## 0.7.0 改造特质与改造书掉落
+
+研读任一改造书或安装「义体植入系统」后，角色会获得对应的改造特质。多项改造只触发一次。
+
+- **不死生物**从改造获得的六项属性值加值翻倍。增强心脏仍加体质，沿用原版体质禁用规则。防御等级、护命和技能检定等其他词条保持原值。
+- **活物**获得的士气加值翻倍，取代星舰稳态校准与星渊同谐原有的百分比增幅。高奏凯歌戒指按原始士气加值另行计算。
+- **全流程共 36 本改造书**。每种基础手册与超频卷籍各有 3 本，原宝箱保留 1 本，另外 2 本由精英或挑战怪掉落。[查看 24 处掉落位置（含剧透）](docs/MechAscension_v070_Requirements.md#新增掉落映射)
+
+> [!IMPORTANT]
+> 已错过掉落的旧存档可在 UMM 设置中展开「旧存档补领改造书」。补领会占用该种书同一等级的全部剩余份额，包括尚未取得的宝箱和敌人掉落。已研读的书也计入上限。
+
 ## 0.6.3 无缺晶锻体修复
 
 无缺晶锻体的自动驱散会跳过己方角色与召唤物施加的效果，避免误解除「神威如岳」等控制。旧存档无需重选锻体。
@@ -46,7 +57,7 @@
 
 - **独立使用**　义体改造保留在首行。新建菜单时选择空闲编号，避开使用 51 或 52 的魔域，不再重绑其他按钮。
 - **可选框架**　启用 [WotR Service Bar](https://github.com/cccccjjjjoker/wotr-service-bar) 0.2.0 后，义体改造自动进入第二行，切人和页面显隐由框架协调。若已有 0.1.0，请更新到 0.2.0 或移除旧框架，完整重启游戏。
-- **保留入口**　继续支持终端道具、UMM 面板和原有存档设置。无需修改魔域。当前为离线测试版，实际显示待验证。
+- **保留入口**　继续支持终端道具、UMM 面板和原有存档设置。无需修改魔域。
 
 ---
 
@@ -85,7 +96,7 @@
   * **纯科技义体**：微型力场发生器、自动纳米注射泵、肾上腺素超频泵、思维防火墙、痛觉阻断回路、构装重塑框架、全光谱战术义眼、臂载电浆发射器
 * **高阶飞升与后期延伸**
   * 五阶终极飞升核心（3 选 1）与后期专属分支、终局升华留待游戏内亲手解锁。
-* **纽玫瑞亚科技改造（6 项永久强化 · 12 本可堆叠手册）**
+* **纽玫瑞亚科技改造（6 项永久强化 · 12 种改造书 · 共 36 本）**
   * 纤维肌肉 · 增强心脏 · 力场盾牌 · 不锈皮肤 · 升级版神经系统 · 植入眼
 
 ---
@@ -95,17 +106,17 @@
 **前置要求**：[Unity Mod Manager (UMM)](https://www.nexusmods.com/site/mods/21)。
 
 1. **备份存档**：`%UserProfile%\AppData\LocalLow\Owlcat Games\Pathfinder Wrath Of The Righteous\Saved Games`
-2. 退出游戏，使用随附的安装包或下载[最新发布版](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)。
+2. 退出游戏，下载 [v0.7.0 安装包](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/download/v0.7.0/MechanicalAugmentationAscension-v0.7.0.zip)。
 3. 将压缩包拖入 UMM 的 Mods 页签安装，或手动解压至 `<游戏目录>/Mods/`（确保目录结构为 `Mods/DCE/Info.json` 与 `Mods/DCE/DCE.dll`）。
 4. 启动游戏，按 `Ctrl + F10` 确认模组已启用，随后可通过顶部服务栏「义体改造」页签、行囊内的改造终端或 UMM 面板打开界面。
 
 > [!WARNING]
-> 历史归档的 [v0.6.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.0) 存在启动加载闪退问题，请跳过该版本，直接安装或升级至 [v0.6.2 或更高版本](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)。
+> 历史归档的 [v0.6.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.6.0) 存在启动加载闪退问题，请跳过该版本，直接安装或升级至 [v0.7.0 或更高版本](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/latest)。
 
 <details>
 <summary>旧档覆盖升级与版本回退说明</summary>
 
-- **旧档覆盖升级**：从 `v0.5.0` 或更早 `DCE` 版本升级时，直接用 `v0.6.3` 覆盖 `Mods/DCE/` 并保留原 `Settings.xml`；老存档可在改造界面内置的「维护与老档工具」中按需补发缺失的流程道具。
+- **旧档覆盖升级**：从旧版升级时，用 `v0.7.0` 覆盖 `Mods/DCE/` 并保留原 `Settings.xml`；老存档可在改造界面内置的「维护与老档工具」中按需补发缺失的流程道具。
 - **版本回退**：退出游戏，移走新版 `Mods/DCE/` 目录，恢复升级前备份的旧版模组（如 [v0.5.0](https://github.com/cccccjjjjoker/wotr-mechanical-augmentation-ascension/releases/tag/v0.5.0)）、`Settings.xml` 与存档。
 
 </details>
@@ -114,7 +125,7 @@
 
 ## 🔌 兼容性
 
-- **存档兼容**：`v0.5.0`–`v0.6.3` 保持模组标识 `DCE` 与全部蓝图 GUID 不变，全事件驱动、零每帧轮询。
+- **存档兼容**：`v0.5.0`–`v0.7.0` 保持模组标识 `DCE` 与全部蓝图 GUID 不变，全事件驱动、零每帧轮询。
 - **WeaponFocusPlus**：在蓝图初始化阶段自动检测并只读复用 `groups.json` 且完全让权；未安装时默认启用内置轻量武器分组匹配（可在 UMM 面板关闭）。
 - **VisualAdjustments2**　机械飞升保留 VA2 自己的布局。可选的 Service Bar 0.2.0 负责收纳外观入口。
 - **TabletopTweaks-Core / Base**：物理伤害减免采用原版可叠加实现，兼容原版及本机叠加配置。
@@ -133,6 +144,7 @@
 | :--- | :---: | :--- |
 | `EnableMechAscension` | `true` | 启用机械飞升副神话道途模块 |
 | `EnableNumerianAugments` | `true` | 启用纽玫瑞亚科技改造模块 |
+| `InjectBooksIntoChests` | `true` | 向原有宝箱和 24 个精英或挑战怪投放改造书，修改后重启游戏 |
 | `EnableMechServiceTab` | `true` | 在原生顶部服务栏插入「义体改造」页签 |
 | `EnableMechRightAxisDisplay` | `true` | 在神话道途页最右侧展示机械飞升进度纵轴 |
 | `EnableMechSubAxisDisplay` | `true` | 在神话道途页按需展开天陨铁与植入物副纵轴 |
@@ -146,7 +158,7 @@
 <details>
 <summary>从源码构建</summary>
 
-- **环境要求**：Windows、.NET SDK（支持 C# / `.NET Framework 4.7.2` 引用程序集）以及已安装 UMM 的游戏本体。
+- **环境要求**：Windows、.NET SDK（支持 C# / `.NET Framework 4.8.1` 引用程序集）以及已安装 UMM 的游戏本体。
 - **编译命令**：
 
 ```powershell

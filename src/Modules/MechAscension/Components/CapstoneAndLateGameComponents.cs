@@ -459,7 +459,7 @@ namespace DCE.Modules.MechAscension.Components
     }
 
     // =========================================================================
-    // 4. 第 4 章「星舰稳态校准」（稳健无代价；士气 +25%；击杀触发 50% 力场爆裂）
+    // 4. 第 4 章「星舰稳态校准」（稳健无代价；沿用改造体通用特质；击杀触发 50% 力场爆裂）
     // =========================================================================
     public class Act4StarshipCalibComponent :
         UnitFactComponentDelegate<KillTrackData>,
@@ -554,7 +554,7 @@ namespace DCE.Modules.MechAscension.Components
     }
 
     // =========================================================================
-    // 5. 第 5 章「星渊同谐」（双分支合流升华；士气 +50%；击杀触发 50 点纯力场爆裂）
+    // 5. 第 5 章「星渊同谐」（双分支合流升华；沿用改造体通用特质；击杀触发 50 点纯力场爆裂）
     // =========================================================================
     public class Act5AstralHarmonyComponent :
         UnitFactComponentDelegate<Act5HarmonyData>,

@@ -417,6 +417,7 @@ namespace DCE.Modules.NumerianAugments
             if (Main.Settings.EnableNumerianAugments && Main.Settings.InjectBooksIntoChests)
                 Main.TryStage("Numerian book placement", InjectBooksIntoWorldChests);
 
+            BookRewards.Register(Main.Settings.EnableNumerianAugments && Main.Settings.InjectBooksIntoChests);
             Main.Log($"NumerianAugmentsModule configured: {Entries.Count} augments (12 features, 12 books).");
         }
 
@@ -447,7 +448,7 @@ namespace DCE.Modules.NumerianAugments
             BlueprintHelper.SetUnitFactTexts(
                 feat,
                 LocalizationHelper.CreateString(nameKey, nameZh, nameEn),
-                LocalizationHelper.CreateString(descKey, descZh, descEn),
+                LocalizationHelper.CreateString(descKey, descZh + AugmentationTraits.DescriptionZh, descEn + AugmentationTraits.DescriptionEn),
                 icon);
 
             BlueprintHelper.SetComponents(feat, components);
@@ -494,7 +495,7 @@ namespace DCE.Modules.NumerianAugments
             BlueprintHelper.SetUnitFactTexts(
                 abil,
                 LocalizationHelper.CreateString(nameKey, nameZh, nameEn),
-                LocalizationHelper.CreateString(descKey, descZh, descEn),
+                LocalizationHelper.CreateString(descKey, descZh + AugmentationTraits.DescriptionZh, descEn + AugmentationTraits.DescriptionEn),
                 icon);
 
             var runAction = new AbilityEffectRunAction
@@ -533,7 +534,7 @@ namespace DCE.Modules.NumerianAugments
             BlueprintHelper.ConfigureBookItem(
                 item,
                 LocalizationHelper.CreateString(nameKey, nameZh, nameEn),
-                LocalizationHelper.CreateString(descKey, descZh, descEn),
+                LocalizationHelper.CreateString(descKey, descZh + AugmentationTraits.DescriptionZh, descEn + AugmentationTraits.DescriptionEn),
                 LocalizationHelper.CreateString(flavorKey, flavorZh, flavorEn),
                 icon,
                 ability,

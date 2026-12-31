@@ -46,6 +46,8 @@ namespace DCE
                 return false;
             }
 
+            PatchOptional(typeof(AugmentationTraits));
+            PatchOptional(typeof(BookRewards.ClaimedLoot));
             PatchOptional(typeof(LocalizationManager_OnLocaleChanged_Patch));
             MechServiceWindowPatches.EnsurePatched();
             PatchOptional(typeof(MechAscensionProgressionUIPatch));
@@ -97,11 +99,11 @@ namespace DCE
 
             Settings.EnableNumerianAugments = GUILayout.Toggle(
                 Settings.EnableNumerianAugments,
-                " 启用纽玫瑞亚科技改造模块（6 项永久被动 + 12 本改造手册/典籍，修改后需重启游戏生效）");
+                " 启用纽玫瑞亚科技改造模块（6 项永久被动 + 12 种改造手册/典籍，修改后需重启游戏生效）");
 
             Settings.InjectBooksIntoChests = GUILayout.Toggle(
                 Settings.InjectBooksIntoChests,
-                " 将 6 本 T1 手册投放至第 1~3 章剧情宝箱、6 本 T2 典籍投放至黑水百面后工坊宝箱（修改后需重启游戏生效）");
+                " 投放改造书（宝箱 12 本，精英与挑战怪 24 本）（修改后需重启游戏生效）");
 
             GUILayout.Space(8);
             if (Settings.EnableNumerianAugments) NumerianAugmentsUI.Draw();
@@ -122,6 +124,7 @@ namespace DCE
             ok &= TryStage("Numerian augments", NumerianAugmentsModule.Configure);
             bool ready = TryStage("Mechanical ascension", MechAscensionModule.Configure);
             ok &= ready;
+            ok &= TryStage("Augmentation traits", AugmentationTraits.Initialize);
             // 延迟到所有 Mod 完成 Load() 后的 BlueprintsCache.Init 阶段再检测 WeaponFocusPlus，避免字母序误判
             TryStage("Weapon group compatibility", WeaponGroupService.Initialize);
             if (ready && Settings.EnableMechAscension)

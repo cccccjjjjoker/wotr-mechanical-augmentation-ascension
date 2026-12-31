@@ -5,7 +5,6 @@ using HarmonyLib;
 using Kingmaker.Blueprints;
 using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Classes.Spells;
-using Kingmaker.Blueprints.Facts;
 using Kingmaker.Designers.Mechanics.Facts;
 using Kingmaker.ElementsSystem;
 using Kingmaker.EntitySystem.Stats;
@@ -70,12 +69,6 @@ namespace DCE.Modules.MechAscension
         internal static BlueprintFeature MemoryCoreFeature { get; private set; }
 
         private static readonly FieldInfo FieldSpellDescValue = AccessTools.Field(typeof(SpellDescriptorWrapper), "m_IntValue");
-        private static readonly FieldInfo FieldRankBaseValueType = AccessTools.Field(typeof(ContextRankConfig), "m_BaseValueType");
-        private static readonly FieldInfo FieldRankProgression = AccessTools.Field(typeof(ContextRankConfig), "m_Progression");
-        private static readonly FieldInfo FieldRankStat = AccessTools.Field(typeof(ContextRankConfig), "m_Stat");
-        private static readonly FieldInfo FieldRankSpecificMod = AccessTools.Field(typeof(ContextRankConfig), "m_SpecificModifier");
-        private static readonly FieldInfo FieldRankStepLevel = AccessTools.Field(typeof(ContextRankConfig), "m_StepLevel");
-        private static readonly FieldInfo FieldRankType = AccessTools.Field(typeof(ContextRankConfig), "m_Type");
         private static readonly FieldInfo FieldAutoMetaAllowed = AccessTools.Field(typeof(AutoMetamagic), "m_AllowedAbilities");
         private static readonly object AutoMetaAllowedSpellOnly = FieldAutoMetaAllowed != null
             ? Enum.Parse(FieldAutoMetaAllowed.FieldType, "SpellOnly")
@@ -185,8 +178,8 @@ namespace DCE.Modules.MechAscension
                 "钢铁神格",
                 "Iron Godhood",
                 "DCE.MechV3.IronGodhood.Desc",
-                "当你抵达机械飞升的圆满境地，凡俗血肉的桎梏已然崩解，星铁之力遍布周身每一处关节与思绪。\n\n效果：你的全部六项{g|Encyclopedia:Ability_Scores}属性值{/g}常驻获得 +4 科技{g|Encyclopedia:Bonus}加值{/g}。",
-                "At the summit of Mechanical Ascension, mortal frailties fall away and star-iron courses through bone and mind.\n\nBenefit: Permanently grants a +4 tech bonus to all six ability scores.",
+                "当你抵达机械飞升的圆满境地，凡俗血肉的桎梏已然崩解，星铁之力遍布周身每一处关节与思绪。\n\n效果：你的全部六项{g|Encyclopedia:Ability_Scores}属性值{/g}常驻获得 +4 科技{g|Encyclopedia:Bonus}加值{/g}（不死生物为 +8）。",
+                "At the summit of Mechanical Ascension, mortal frailties fall away and star-iron courses through bone and mind.\n\nBenefit: Permanently grants a +4 tech bonus to all six ability scores (+8 for undead).",
                 iconGodhood,
                 ranks: 1,
                 components: new BlueprintComponent[]
@@ -875,13 +868,12 @@ namespace DCE.Modules.MechAscension
                     new Act4AbyssOverclockComponent()
                 });
 
-            // 第 4 章分支 B：星舰稳态校准（士气 +25%，拆成 12 个独立隐藏子特性避免 AbilityRankType 冲突）
+            // 第 4 章分支 B：星舰稳态校准
             var a4Star = MechImplantCatalog.FindById("act4_starship_calib");
             var iconA4S = IconLoader.Load(a4Star.IconName, a4Star.FallbackVanillaGuid);
-            var a4MoraleSubFeats = CreateMoraleAmplifierSubFeatures(
+            RegisterLegacyMoraleFeatures(
                 baseGuidPrefix: ModGuids.MechV3.MoraleAmp25_Prefix,
                 namePrefix: "DCE_MechV3_MoraleAmp25_",
-                stepLevel: 4,
                 icon: iconA4S);
             BlueprintHelper.CreateFeature(
                 a4Star.Guid,
@@ -895,11 +887,10 @@ namespace DCE.Modules.MechAscension
                 {
                     new Act4StarshipCalibComponent(),
                     new AddConditionImmunity { Condition = UnitCondition.Confusion },
-                    CreateBuffDescriptorImmunity(SpellDescriptor.Confusion),
-                    BlueprintHelper.CreateAddFacts(a4MoraleSubFeats)
+                    CreateBuffDescriptorImmunity(SpellDescriptor.Confusion)
                 });
 
-            // 第 5 章合流：星渊同谐（士气 +50%，拆成 12 个独立隐藏子特性避免 AbilityRankType 冲突）+ 存档安全的首轮免借机 Buff
+            // 第 5 章合流：星渊同谐+ 存档安全的首轮免借机 Buff
             var a5Harm = MechImplantCatalog.FindById("act5_astral_harmony");
             var iconA5 = IconLoader.Load(a5Harm.IconName, a5Harm.FallbackVanillaGuid);
             Act5Round1NoAoOBuff = BlueprintHelper.CreateBuff(
@@ -915,10 +906,9 @@ namespace DCE.Modules.MechAscension
                 "HiddenInUi, StayOnDeath",
                 new AddCondition { Condition = UnitCondition.ImmuneToAttackOfOpportunity },
                 new RemoveWhenCombatEnded());
-            var a5MoraleSubFeats = CreateMoraleAmplifierSubFeatures(
+            RegisterLegacyMoraleFeatures(
                 baseGuidPrefix: ModGuids.MechV3.MoraleAmp50_Prefix,
                 namePrefix: "DCE_MechV3_MoraleAmp50_",
-                stepLevel: 2,
                 icon: iconA5);
             BlueprintHelper.CreateFeature(
                 a5Harm.Guid,
@@ -930,8 +920,7 @@ namespace DCE.Modules.MechAscension
                 iconA5,
                 components: new BlueprintComponent[]
                 {
-                    new Act5AstralHarmonyComponent(),
-                    BlueprintHelper.CreateAddFacts(a5MoraleSubFeats)
+                    new Act5AstralHarmonyComponent()
                 });
 
             // 第 5 章纪念烙印：深渊余烬
@@ -978,51 +967,19 @@ namespace DCE.Modules.MechAscension
         // 内部辅助构建器
         // =====================================================================
 
-        /// <summary>
-        /// 按原版「高奏凯歌戒指」纯事件驱动三件套，为 12 项属性各自创建独立隐藏子特性，
-        /// 使用 AbilityRankType.Default 彻底杜绝 ContextRankConfig 槽位碰撞。
-        /// stepLevel = 4 表示 +25%；stepLevel = 2 表示 +50%。
-        /// </summary>
-        private static BlueprintUnitFact[] CreateMoraleAmplifierSubFeatures(string baseGuidPrefix, string namePrefix, int stepLevel, Sprite icon)
+        // 保留两组旧 GUID、名称和顺序；旧档中的子特性不再自行计算或发放加值。
+        private static void RegisterLegacyMoraleFeatures(string baseGuidPrefix, string namePrefix, Sprite icon)
         {
-            var result = new BlueprintUnitFact[MoraleAmplifiedStats.Length];
             for (int i = 0; i < MoraleAmplifiedStats.Length; i++)
             {
-                var stat = MoraleAmplifiedStats[i];
-                string guid = $"{baseGuidPrefix}{i + 1:x2}";
-                string statName = stat.ToString();
-
-                var rankCfg = new ContextRankConfig();
-                FieldRankBaseValueType?.SetValue(rankCfg, ContextRankBaseValueType.StatBonus);
-                FieldRankProgression?.SetValue(rankCfg, ContextRankProgression.DivStep);
-                FieldRankStat?.SetValue(rankCfg, stat);
-                FieldRankSpecificMod?.SetValue(rankCfg, ModifierDescriptor.Morale);
-                FieldRankStepLevel?.SetValue(rankCfg, stepLevel);
-                FieldRankType?.SetValue(rankCfg, AbilityRankType.Default);
-
-                var addBonus = new AddContextStatBonus
-                {
-                    Stat = stat,
-                    Descriptor = ModifierDescriptor.None,
-                    Multiplier = 1,
-                    Value = new ContextValue { ValueType = ContextValueType.Rank, ValueRank = AbilityRankType.Default }
-                };
-
-                var recalc = new RecalculateOnStatChange { Stat = stat };
-
-                result[i] = BlueprintHelper.CreateFeature(
-                    guid,
-                    namePrefix + statName,
-                    $"DCE.MechV3.{namePrefix}{statName}.Name",
-                    statName, statName,
-                    $"DCE.MechV3.{namePrefix}{statName}.Desc",
-                    "", "",
-                    icon,
-                    hideInUI: true,
-                    hideInCharacterSheet: true,
-                    components: new BlueprintComponent[] { rankCfg, addBonus, recalc });
+                string statName = MoraleAmplifiedStats[i].ToString();
+                var legacy = BlueprintHelper.CreateFeature(
+                    $"{baseGuidPrefix}{i + 1:x2}", namePrefix + statName,
+                    $"DCE.MechV3.{namePrefix}{statName}.Name", statName, statName,
+                    $"DCE.MechV3.{namePrefix}{statName}.Desc", "", "", icon,
+                    hideInUI: true, hideInCharacterSheet: true);
+                AugmentationTraits.LegacyMorale.Add(legacy);
             }
-            return result;
         }
 
         private static BuffDescriptorImmunity CreateBuffDescriptorImmunity(SpellDescriptor flags)
